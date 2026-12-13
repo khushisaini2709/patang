@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patang Boutique | Ethnic Wear & Custom Stitching</title>
+<meta name="description" content="Everyday dresses, co-ord sets, kurtis and custom stitching. Order easily on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ EDIT COLOURS HERE ============ */
+:root{
+  --primary:#7c2840;
+  --accent:#b58a4a;
+  --bg:#fbf8f2;
+  --text:#302923;
+  --muted:#756d65;
+  --card:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1150px,100% - 32px);margin:auto}
+section{padding:70px 0}
+.title{text-align:center;margin-bottom:40px}
+.title h2{font-size:clamp(1.8rem,4vw,2.4rem);color:var(--primary)}
+.title p{color:var(--muted)}
+.title span{display:block;width:60px;height:3px;background:var(--accent);margin:10px auto}
+.btn{display:inline-block;padding:12px 28px;border-radius:30px;font-weight:500;transition:.3s;cursor:pointer;border:none;font-size:1rem}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#6d1631}
+.btn-outline{border:2px solid #fff;color:#fff}
+.btn-outline:hover{background:#fff;color:var(--primary)}
+
+/* navbar */
+header{position:sticky;top:0;background:rgba(255,255,255,.97);box-shadow:0 2px 14px rgba(48,41,35,.08);z-index:100}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--primary);font-weight:700}
+.logo{display:flex;align-items:center;gap:10px}
+.logo small{color:var(--accent)}
+.logo .kite{width:34px;height:44px;transform:rotate(-12deg)}.logo-img{width:54px;height:54px;object-fit:contain;border-radius:6px} .menu{display:flex;gap:28px;list-style:none}
+.menu a{font-weight:500;transition:.3s}
+.menu a:hover{color:var(--primary)}
+.cart-btn{position:relative;background:none;border:none;font-size:.95rem;font-weight:600;color:var(--primary);cursor:pointer;padding:8px 5px}
+.cart-count{position:absolute;top:-6px;right:-10px;background:var(--accent);color:#fff;font-size:.7rem;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.hamburger{display:none;background:none;border:none;font-size:1.7rem;cursor:pointer}
+
+/* hero */
+.hero{min-height:min(760px,85vh);display:flex;align-items:center;color:#fff;text-align:left;
+  background:linear-gradient(90deg,rgba(37,20,23,.82),rgba(37,20,23,.45) 52%,rgba(37,20,23,.12)),linear-gradient(135deg,#7c2840,#b58a4a)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.1;max-width:700px;margin-bottom:18px}
+.hero p{font-size:1.1rem;max-width:560px;margin:0 0 30px;opacity:.95}
+.hero .btns{display:flex;gap:15px;justify-content:flex-start;flex-wrap:wrap}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.cat{background:var(--card);border:1px solid rgba(181,138,74,.18);border-radius:16px;padding:30px 20px;text-align:center;box-shadow:0 6px 24px rgba(48,41,35,.04);transition:.3s;cursor:pointer}
+.cat:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(139,30,63,.15)}
+.cat .icon{font-size:2.5rem;margin-bottom:10px}
+.cat h3{color:var(--primary)}
+
+/* products */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.filters button{padding:8px 20px;border-radius:20px;border:1px solid var(--primary);background:#fff;color:var(--primary);cursor:pointer;font-family:inherit}
+.filters button.active,.filters button:hover{background:var(--primary);color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:25px}
+.product{background:var(--card);border:1px solid rgba(48,41,35,.06);border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(48,41,35,.07);transition:.3s}
+.product:hover{transform:translateY(-5px)}
+.product .img{aspect-ratio:3/4;background:linear-gradient(135deg,#f6e3d5,#ecc9a8);display:grid;place-items:center;color:var(--primary);font-weight:500;position:relative;overflow:hidden}
+.product .img img{width:100%;height:100%;object-fit:contain;object-position:center;position:absolute;inset:0;transition:transform .5s}
+.product:hover .img img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:.75rem;padding:3px 10px;border-radius:12px;z-index:2}
+.product .info{padding:15px}
+.product h3{font-size:1.1rem}
+.price{color:var(--primary);font-weight:600;font-size:1.1rem;margin:5px 0 12px}
+.price del{color:var(--muted);font-weight:400;font-size:.9rem;margin-left:6px}
+.product .actions{display:flex;gap:8px}
+.product .actions button{flex:1;padding:9px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-size:.85rem}
+.add{background:var(--primary);color:#fff}
+.wa{background:#25d366;color:#fff}
+
+/* services */
+.services{background:#fff}
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.serv{padding:25px;border-left:4px solid var(--accent);background:var(--bg);border-radius:10px}
+.serv h3{color:var(--primary);margin-bottom:8px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-img{aspect-ratio:4/5;border-radius:20px;background:#f6e3d5;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(48,41,35,.14)}
+.about-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#f6e3d5;opacity:0;transition:opacity .8s ease}
+.about-img img.active{opacity:1}
+.about-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
+.about-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(48,41,35,.35);transition:.3s}
+.about-dots span.active{width:20px;border-radius:8px;background:var(--primary)}
+.about h2{color:var(--primary);font-size:2.2rem;margin-bottom:15px}
+.about p{margin-bottom:15px;color:var(--muted)}
+.stats{display:flex;gap:30px;margin-top:20px}
+.stats b{display:block;font-size:1.8rem;color:var(--primary);font-family:'Playfair Display',serif}
+
+/* reviews */
+.reviews{background:#fff}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.rev{background:var(--bg);padding:25px;border-radius:14px}
+.stars{color:var(--accent);margin-bottom:10px}
+.rev b{display:block;margin-top:12px;color:var(--primary)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-info div{margin-bottom:18px}
+.contact-info b{color:var(--primary);display:block}
+form{display:flex;flex-direction:column;gap:14px}
+input,textarea,select{padding:12px;border:1px solid #ddd;border-radius:8px;font-family:inherit;font-size:1rem}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.map{margin-top:15px;border-radius:12px;overflow:hidden}
+
+footer{background:#2b0d17;color:#f3dfe5;padding:40px 0 20px;text-align:center}
+footer .logo{color:#fff;margin-bottom:10px}
+footer .social{display:flex;gap:15px;justify-content:center;margin:15px 0}
+footer .social a{background:rgba(255,255,255,.1);padding:8px 16px;border-radius:20px}
+footer small{opacity:.6}
+
+/* floating whatsapp */
+.float-wa{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 5px 20px rgba(0,0,0,.25);z-index:99}
+
+/* cart drawer */
+.cart{position:fixed;top:0;right:-420px;width:min(400px,100%);height:100%;background:#fff;z-index:200;box-shadow:-5px 0 25px rgba(0,0,0,.2);transition:.35s;display:flex;flex-direction:column}
+.cart.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #eee}
+.cart-head button{background:none;border:none;font-size:1.5rem;cursor:pointer}
+.cart-items{flex:1;overflow:auto;padding:15px 20px}
+.citem{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #eee}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--primary);background:#fff;cursor:pointer}
+.cart-foot{padding:20px;border-top:1px solid #eee}
+.cart-foot .total{display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem;margin-bottom:15px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;display:none}
+.overlay.show{display:block}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#2b2b2b;color:#fff;padding:10px 22px;border-radius:25px;opacity:0;transition:.3s;z-index:300}
+.toast.show{opacity:1}
+
+@media(max-width:800px){
+  .menu{position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:15px;display:none;box-shadow:0 10px 15px rgba(0,0,0,.08)}
+  .menu.show{display:flex}
+  .hamburger{display:block}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  section{padding:50px 0}
+}
+@media(max-width:600px){
+  .hero{min-height:72vh;background-position:58% center}
+  .hero h1{font-size:clamp(2.3rem,12vw,3.3rem)}
+  .hero p{font-size:1rem}
+  .stats{gap:18px;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo"><img class="logo-img" src="625007722_17849368458671443_8822636414348249584_n.jpg" alt="Patang Boutique logo"><span>Patang <small>Boutique</small></span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div>
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Cart" title="Cart"><span>Cart</span><span class="cart-count" id="cartCount">0</span></button>
+      <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('show')" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Elegance Stitched With Love</h1>
+    <p>Discover easy-to-wear dresses, co-ord sets and kurtis — finished with the fit and care you deserve.</p>
+    <div class="btns">
+      <a href="#collection" class="btn btn-primary">Shop Collection</a>
+      <a href="#" class="btn btn-outline" onclick="openWhatsApp('Hello! I want to know about your boutique.');return false;">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="title"><h2>Shop by Category</h2><span></span></div>
+    <div class="cats">
+      <div class="cat" onclick="filterAndGo('dresses')"><h3>Dresses</h3><p>Easy, everyday style</p></div>
+      <div class="cat" onclick="filterAndGo('kurtis')"><h3>Kurtis</h3><p>Printed & embroidered</p></div>
+      <div class="cat" onclick="filterAndGo('sets')"><h3>Co-ord Sets</h3><p>Comfort, styled together</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="collection" style="padding-top:0">
+  <div class="container">
+    <div class="title"><h2>Our Collection</h2><span></span><p>Tap "Order" to buy directly on WhatsApp</p></div>
+    <div class="filters" id="filters">
+      <button class="active" data-f="all">All</button>
+      <button data-f="dresses">Dresses</button>
+      <button data-f="kurtis">Kurtis</button>
+      <button data-f="sets">Co-ord Sets</button>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="title"><h2>Our Services</h2><span></span></div>
+    <div class="serv-grid">
+      <div class="serv"><h3>Custom Stitching</h3><p>Bring your fabric — we stitch suits, blouses & lehengas to your exact measurements.</p></div>
+      <div class="serv"><h3>Bridal Wear</h3><p>Personalised bridal lehengas and trousseau designed with you.</p></div>
+      <div class="serv"><h3>Alterations</h3><p>Quick fitting changes, fall-pico, and repairs at fair prices.</p></div>
+      <div class="serv"><h3>Home Delivery</h3><p>Order on WhatsApp and get it delivered to your doorstep.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-img" id="aboutSlideshow" aria-label="Patang Boutique design slideshow"></div>
+    <div>
+      <h2>About Us</h2>
+      <p>Patang Boutique started from a small home studio with a big love for Indian fashion. Every outfit is chosen or stitched with care, so you look and feel your best.</p>
+      <p>We believe in quality fabric, perfect fitting and honest prices — that's why our customers keep coming back.</p>
+      <div class="stats">
+        <div><b>10+</b>Years</div>
+        <div><b>2000+</b>Happy Customers</div>
+        <div><b>500+</b>Designs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="container">
+    <div class="title"><h2>What Customers Say</h2><span></span></div>
+    <div class="rev-grid" id="reviews"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="title"><h2>Visit or Contact Us</h2><span></span></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div><b>Address</b><a id="addr" href="https://maps.app.goo.gl/xDpmWffQ3QRxUeZ86?g_st=ac" target="_blank" rel="noopener"></a></div>
+        <div><b>📞 Phone / WhatsApp</b><span id="phoneTxt"></span></div>
+        <div><b>🕘 Timings</b>Mon – Sat: 10:00 AM – 8:00 PM<br>Sunday: Closed</div>
+        <div class="map">
+          <iframe src="https://www.google.com/maps?q=Tulip+Mall,+Sector+48,+Noida&output=embed" width="100%" height="220" style="border:0" loading="lazy"></iframe>
+        </div>
+      </div>
+      <form onsubmit="sendEnquiry(event)">
+        <input id="fName" placeholder="Your Name" required>
+        <input id="fPhone" placeholder="Your Phone Number" required>
+        <select id="fType">
+          <option>General Enquiry</option>
+          <option>Custom Stitching</option>
+          <option>Bridal Order</option>
+          <option>Alteration</option>
+        </select>
+        <textarea id="fMsg" rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="justify-content:center"><img class="logo-img" src="625007722_17849368458671443_8822636414348249584_n.jpg" alt="Patang Boutique logo"><span>Patang Boutique</span></div>
+  <p>Ethnic wear & custom tailoring with love</p>
+  <div class="social">
+    <a href="https://www.instagram.com/patang_boutique/" target="_blank">Instagram</a>
+    <a href="#" onclick="openWhatsApp('Hi!');return false;">WhatsApp</a>
+  </div>
+  <small>© <span id="yr"></span> Patang Boutique. All rights reserved.</small>
+</footer>
+
+<a href="#" class="float-wa" onclick="openWhatsApp('Hello! I want to know about your boutique.');return false;" aria-label="WhatsApp">WA</a>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<aside class="cart" id="cart">
+  <div class="cart-head"><h3>Your Bag</h3><button onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="btn btn-primary" style="width:100%" onclick="checkout()">Order on WhatsApp</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   ✏️  EDIT YOUR SHOP DETAILS HERE
+   ===================================================== */
+const SHOP = {
+  whatsapp: "919639669052",   // country code 91 + 10-digit number, no + or spaces
+  phoneText: "+91 9639669052",
+  address: "Tulip Mall | Sec-48, Noida"
+};
+
+/* ✏️ YOUR PRODUCTS — add/remove as you like. Keep the image files beside this HTML file. */
+const PRODUCTS = [
+  {name:"Olive Eyelet Midi Dress", cat:"dresses", price:2499, mrp:3299, img:"WhatsApp%20Image%202026-12-11%20at%2012.01.22%20PM%20%281%29_clean.jpeg", badge:"New"},
+  {name:"Red Bird Print Layered Set", cat:"sets", price:1199, mrp:1599, img:"WhatsApp%20Image%202026-12-11%20at%2012.01.22%20PM_clean.jpeg"},
+  {name:"Blue Patchwork Co-ord Set", cat:"sets", price:2499, mrp:3299, img:"WhatsApp%20Image%202026-12-11%20at%2012.01.25%20PM_clean.jpeg", badge:"New"},
+  {name:"White Embroidered Co-ord Set", cat:"sets", price:4599, mrp:5999, img:"WhatsApp%20Image%202026-12-11%20at%2012.01.23%20PM%20%282%29_clean.jpeg", badge:"Featured"},
+  {name:"White Floral Detail Set", cat:"sets", price:2299, img:"WhatsApp%20Image%202026-12-11%20at%2012.01.23%20PM%20%281%29_clean.jpeg"}
+];
+
+/* ✏️ CUSTOMER REVIEWS */
+const REVIEWS = [
+  {name:"Priya S.", text:"Perfect fitting on my suit! Didi understands exactly what you want."},
+  {name:"Neha G.", text:"Got my sister's bridal lehenga made here. Everyone loved it."},
+  {name:"Anjali R.", text:"Good quality, fair prices and very friendly service."}
+];
+/* ===================================================== */
+
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("patangCart")) || []; } catch(e){}
+
+function openWhatsApp(msg){
+  window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function renderProducts(filter="all"){
+  const box = document.getElementById("products");
+  box.innerHTML = PRODUCTS.map((p,i)=> (filter==="all"||p.cat===filter) ? `
+    <div class="product">
+      <div class="img">
+        ${p.badge?`<span class="badge">${p.badge}</span>`:""}
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <div class="price">${rupee(p.price)}${p.mrp?`<del>${rupee(p.mrp)}</del>`:""}</div>
+        <div class="actions">
+          <button class="add" onclick="addToCart(${i})">Add to Bag</button>
+          <button class="wa" onclick="openWhatsApp('Hi! I want to order: ${p.name} (${rupee(p.price)})')">Order</button>
+        </div>
+      </div>
+    </div>` : "").join("");
+}
+
+document.getElementById("filters").addEventListener("click", e=>{
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");
+  renderProducts(e.target.dataset.f);
+});
+
+function filterAndGo(cat){
+  document.querySelector(`#filters [data-f="${cat}"]`).click();
+  document.getElementById("collection").scrollIntoView();
+}
+
+function saveCart(){
+  try { localStorage.setItem("patangCart", JSON.stringify(cart)); } catch(e){}
+  renderCart();
+}
+function addToCart(i){
+  const item = cart.find(c=>c.i===i);
+  item ? item.q++ : cart.push({i, q:1});
+  saveCart(); toast("Added to bag");
+}
+function changeQty(i,d){
+  const item = cart.find(c=>c.i===i);
+  item.q += d;
+  if(item.q<=0) cart = cart.filter(c=>c.i!==i);
+  saveCart();
+}
+function renderCart(){
+  const box = document.getElementById("cartItems");
+  let total=0, count=0;
+  box.innerHTML = cart.length ? cart.map(c=>{
+    const p = PRODUCTS[c.i]; total += p.price*c.q; count += c.q;
+    return `<div class="citem"><div><b>${p.name}</b><br>${rupee(p.price)}</div>
+      <div class="qty"><button onclick="changeQty(${c.i},-1)">−</button>${c.q}<button onclick="changeQty(${c.i},1)">+</button></div></div>`;
+  }).join("") : "<p style='color:#888;text-align:center;margin-top:40px'>Your bag is empty</p>";
+  document.getElementById("cartTotal").textContent = rupee(total);
+  document.getElementById("cartCount").textContent = count;
+}
+function toggleCart(){
+  document.getElementById("cart").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+function checkout(){
+  if(!cart.length) return toast("Your bag is empty");
+  let msg = "Hi! I want to order:\n";
+  let total = 0;
+  cart.forEach(c=>{ const p=PRODUCTS[c.i]; total+=p.price*c.q; msg += `• ${p.name} x${c.q} = ${rupee(p.price*c.q)}\n`; });
+  msg += `Total: ${rupee(total)}`;
+  openWhatsApp(msg);
+}
+function sendEnquiry(e){
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  openWhatsApp(`Name: ${v("fName")}\nPhone: ${v("fPhone")}\nType: ${v("fType")}\nMessage: ${v("fMsg")}`);
+}
+function toast(t){
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 1800);
+}
+
+document.getElementById("reviews").innerHTML = REVIEWS.map(r=>`
+  <div class="rev"><div class="stars">★★★★★</div><p>"${r.text}"</p><b>— ${r.name}</b></div>`).join("");
+document.getElementById("addr").textContent = SHOP.address;
+document.getElementById("phoneTxt").textContent = SHOP.phoneText;
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>document.getElementById("menu").classList.remove("show")));
+
+const aboutDesigns = [
+  "WhatsApp%20Image%202026-12-11%20at%2012.01.22%20PM%20%281%29_clean.jpeg",
+  "WhatsApp%20Image%202026-12-11%20at%2012.01.22%20PM_clean.jpeg",
+  "WhatsApp%20Image%202026-12-11%20at%2012.01.23%20PM%20%282%29_clean.jpeg",
+  "WhatsApp%20Image%202026-12-11%20at%2012.01.23%20PM%20%281%29_clean.jpeg",
+  "WhatsApp%20Image%202026-12-11%20at%2012.01.25%20PM_clean.jpeg",
+  "WhatsApp%20Image%202026-12-11%20at%2012.01.24%20PM_clean.jpeg"
+];
+const slideshow = document.getElementById("aboutSlideshow");
+slideshow.innerHTML = aboutDesigns.map((src,i)=>`<img src="${src}" alt="Patang Boutique design ${i+1}" loading="${i===0?"eager":"lazy"}" class="${i===0?"active":""}" onerror="this.remove()">`).join("") + '<div class="about-dots"></div>';
+const slides = () => [...slideshow.querySelectorAll("img")];
+const dotsBox = slideshow.querySelector(".about-dots");
+let slideIndex = 0;
+
+function showAboutSlide(index){
+  const activeSlides = slides();
+  if(!activeSlides.length) return;
+  slideIndex = (index+activeSlides.length)%activeSlides.length;
+  activeSlides.forEach((img,i)=>img.classList.toggle("active",i===slideIndex));
+  dotsBox.innerHTML = activeSlides.map((_,i)=>`<span class="${i===slideIndex?"active":""}"></span>`).join("");
+}
+showAboutSlide(0);
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(()=>showAboutSlide(slideIndex+1),3500);
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
